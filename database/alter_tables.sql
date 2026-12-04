@@ -1,0 +1,2 @@
+-- alter_tables.sql
+-- Schema alterations (indexes, constraints, columns) are added here as the project evolves.

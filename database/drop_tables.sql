@@ -1,0 +1,3 @@
+-- drop_tables.sql
+-- DROP TABLE statements (in reverse dependency order) are added here.
+-- reset_db.sh runs this before create_tables.sql to give a clean slate.

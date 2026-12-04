@@ -1,0 +1,2 @@
+-- create_tables.sql
+-- Table definitions are added here in the data-model module.

@@ -1,0 +1,2 @@
+-- insert_data.sql
+-- Seed / reference data is inserted here (e.g. default organisations, roles).
