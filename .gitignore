@@ -1,18 +1,34 @@
-# Maven build output
+# ── Maven ────────────────────────────────────────────────────────────────────
 target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
 
-# Node / Vite
+# ── Node / Vite ───────────────────────────────────────────────────────────────
 node_modules/
 dist/
+.vite/
 
-# Environment files (contain secrets)
+# ── Environment / secrets ─────────────────────────────────────────────────────
 .env
-*.env.local
+.env.local
+.env.*.local
 
-# IntelliJ IDEA
+# ── Logs ──────────────────────────────────────────────────────────────────────
+*.log
+logs/
+spring.log
+
+# ── IntelliJ IDEA ─────────────────────────────────────────────────────────────
 .idea/
 *.iml
+*.iws
+*.ipr
+out/
 
-# OS
+# ── VS Code ───────────────────────────────────────────────────────────────────
+.vscode/
+
+# ── OS ────────────────────────────────────────────────────────────────────────
 .DS_Store
 Thumbs.db
+desktop.ini
