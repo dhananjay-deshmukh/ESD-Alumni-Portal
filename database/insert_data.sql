@@ -37,7 +37,7 @@ INSERT INTO students (roll_number, first_name, last_name, email, graduation_year
 INSERT INTO alumni (student_id, email, contact_number, secondary_email, secondary_contact_number)
 VALUES (
     (SELECT id FROM students WHERE roll_number = 'MT2019001'),
-    'ALUMNI_GMAIL',
+    'dhananjaywa2002@gmail.com',
     '+91-9876543210',
     NULL,
     NULL
@@ -107,14 +107,14 @@ INSERT INTO organisations (name, address) VALUES
 -- Rahul Sharma (MT2019001) — 2 education records
 INSERT INTO alumni_education (alumni_id, degree, college_name, address, joining_year, passing_year) VALUES
 (
-    (SELECT id FROM alumni WHERE email = 'ALUMNI_GMAIL'),
+    (SELECT id FROM alumni WHERE email = 'dhananjaywa2002@gmail.com'),
     'B.E. Computer Science and Engineering',
     'BMS College of Engineering',
     'Bull Temple Road, Basavanagudi, Bengaluru, Karnataka 560019',
     2015, 2019
 ),
 (
-    (SELECT id FROM alumni WHERE email = 'ALUMNI_GMAIL'),
+    (SELECT id FROM alumni WHERE email = 'dhananjaywa2002@gmail.com'),
     'M.Tech. Computer Science and Engineering',
     'IIIT Bangalore',
     '26/C, Electronics City, Hosur Road, Bengaluru, Karnataka 560100',
@@ -189,14 +189,14 @@ INSERT INTO alumni_education (alumni_id, degree, college_name, address, joining_
 -- Rahul Sharma — was at Infosys, now at Razorpay (leaving_date NULL = currently working)
 INSERT INTO alumni_organisation (alumni_id, organisation_id, position, joining_date, leaving_date) VALUES
 (
-    (SELECT id FROM alumni WHERE email = 'ALUMNI_GMAIL'),
+    (SELECT id FROM alumni WHERE email = 'dhananjaywa2002@gmail.com'),
     (SELECT id FROM organisations WHERE name = 'Infosys Bengaluru'),
     'Systems Engineer',
     '2023-07-15',
     '2024-06-30'
 ),
 (
-    (SELECT id FROM alumni WHERE email = 'ALUMNI_GMAIL'),
+    (SELECT id FROM alumni WHERE email = 'dhananjaywa2002@gmail.com'),
     (SELECT id FROM organisations WHERE name = 'Razorpay'),
     'Software Engineer II',
     '2024-07-08',
@@ -269,4 +269,4 @@ INSERT INTO alumni_organisation (alumni_id, organisation_id, position, joining_d
 -- =============================================================================
 
 INSERT INTO admin_users (email, name) VALUES
-('ADMIN_GMAIL', 'Outreach Admin');
+('dhananjay.cse2002@gmail.com', 'Outreach Admin');
