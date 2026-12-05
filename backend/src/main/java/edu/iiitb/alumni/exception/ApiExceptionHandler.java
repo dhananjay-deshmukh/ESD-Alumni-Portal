@@ -41,6 +41,17 @@ public class ApiExceptionHandler {
     }
 
     // -------------------------------------------------------------------------
+    // 401
+    // -------------------------------------------------------------------------
+
+    @ExceptionHandler(UnauthenticatedException.class)
+    public ResponseEntity<ApiError> handleUnauthenticated(UnauthenticatedException ex,
+                                                           HttpServletRequest req) {
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                .body(error(HttpStatus.UNAUTHORIZED, ex.getMessage(), req));
+    }
+
+    // -------------------------------------------------------------------------
     // 400 — validation
     // -------------------------------------------------------------------------
 
