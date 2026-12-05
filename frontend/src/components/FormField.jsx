@@ -1,0 +1,10 @@
+// Wraps a label, one input/select child, and an optional red error message.
+export default function FormField({ label, error, children }) {
+  return (
+    <div className="form-field">
+      {label && <label className="form-label">{label}</label>}
+      {children}
+      {error && <span className="form-error">{error}</span>}
+    </div>
+  );
+}

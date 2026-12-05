@@ -17,7 +17,7 @@
 
 INSERT INTO students (roll_number, first_name, last_name, email, graduation_year) VALUES
 -- Roll numbers follow two programme formats: MT (M.Tech.) and IMT (Integrated M.Tech.)
-('MT2019001', 'Rahul',    'Sharma',         'rahul.sharma@iiitb.ac.in',    2023),
+('MT2019001', 'Dhananjay',    'Deshmukh',         'dhananjay.deshmukh@iiitb.ac.in',    2023),
 ('MT2019002', 'Ananya',   'Rao',            'ananya.rao@iiitb.ac.in',      2023),
 ('IMT2018005','Vikram',   'Nair',           'vikram.nair@iiitb.ac.in',     2022),
 ('MT2020003', 'Priya',    'Krishnamurthy',  'priya.k@iiitb.ac.in',         2024),
@@ -104,13 +104,12 @@ INSERT INTO organisations (name, address) VALUES
 --    Degrees represent typical pre-IIITB undergraduate + the IIITB programme.
 -- =============================================================================
 
--- Rahul Sharma (MT2019001) — 2 education records
 INSERT INTO alumni_education (alumni_id, degree, college_name, address, joining_year, passing_year) VALUES
 (
     (SELECT id FROM alumni WHERE email = 'dhananjaywa2002@gmail.com'),
     'B.E. Computer Science and Engineering',
-    'BMS College of Engineering',
-    'Bull Temple Road, Basavanagudi, Bengaluru, Karnataka 560019',
+    'MMCOE',
+    'Karvenagar, Pune, Maharashtra - 411038',
     2015, 2019
 ),
 (
@@ -186,7 +185,7 @@ INSERT INTO alumni_education (alumni_id, degree, college_name, address, joining_
 -- 5. alumni_organisation  (mix of past and current stints; at least one NULL leaving_date)
 -- =============================================================================
 
--- Rahul Sharma — was at Infosys, now at Razorpay (leaving_date NULL = currently working)
+-- Dhananjay Deshmukh — was at Infosys, now at Razorpay (leaving_date NULL = currently working)
 INSERT INTO alumni_organisation (alumni_id, organisation_id, position, joining_date, leaving_date) VALUES
 (
     (SELECT id FROM alumni WHERE email = 'dhananjaywa2002@gmail.com'),

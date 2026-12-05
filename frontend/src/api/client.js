@@ -1,33 +1,39 @@
 const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8080';
 
 /**
- * Thin wrapper around fetch that:
- *  - prefixes every path with BASE_URL
- *  - sends/expects JSON
- *  - throws an Error whose message is the backend ApiError.message on non-2xx
+ * Thin fetch wrapper: injects Bearer token, redirects on 401, and throws errors that
+ * carry `error.status` and `error.fieldErrors` for per-field form handling.
  */
 export async function apiFetch(path, options = {}) {
+  const token = sessionStorage.getItem('token');
   const headers = {
     'Content-Type': 'application/json',
-    // TODO: add Authorization header here once Google OIDC is wired up
-    //   Authorization: `Bearer ${getToken()}`
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
     ...options.headers,
   };
 
   const response = await fetch(`${BASE_URL}${path}`, { ...options, headers });
 
+  if (response.status === 401) {
+    sessionStorage.removeItem('token');
+    window.location.replace('/?expired=1');
+    return;
+  }
+
   if (!response.ok) {
     let message = `Request failed (${response.status})`;
+    let fieldErrors;
     try {
       const body = await response.json();
       if (body.message) message = body.message;
-    } catch {
-      // non-JSON error body – keep default message
-    }
-    throw new Error(message);
+      if (body.fieldErrors) fieldErrors = body.fieldErrors;
+    } catch { /* non-JSON body */ }
+    const err = new Error(message);
+    err.status = response.status;
+    err.fieldErrors = fieldErrors;
+    throw err;
   }
 
-  // 204 No Content has no body
   if (response.status === 204) return null;
   return response.json();
 }

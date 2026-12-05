@@ -1,29 +1,41 @@
-import { useState } from 'react';
-import { apiFetch } from '../api/client.js';
+import { useEffect, useState } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
+import { GoogleLogin } from '@react-oauth/google';
+import { useAuth } from '../auth/AuthContext';
 
 export default function LoginPage() {
-  const [statusMsg, setStatusMsg] = useState('');
-  const [isError, setIsError] = useState(false);
+  const { user, loading, login } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [error, setError] = useState('');
+  const expired = new URLSearchParams(location.search).get('expired') === '1';
 
-  async function checkHealth() {
+  useEffect(() => {
+    if (!loading && user) {
+      navigate(user.role === 'ADMIN' ? '/admin' : '/profile', { replace: true });
+    }
+  }, [user, loading, navigate]);
+
+  async function handleSuccess(cred) {
+    setError('');
     try {
-      const data = await apiFetch('/api/health');
-      setStatusMsg(`Backend: ${data.status}`);
-      setIsError(false);
+      await login(cred.credential);
     } catch (err) {
-      setStatusMsg(err.message);
-      setIsError(true);
+      setError(err.message);
     }
   }
 
   return (
     <main>
       <h1>Alumni Portal – Login</h1>
-      <p>Google sign-in will be added in the security module.</p>
-      <button onClick={checkHealth}>Ping Backend</button>
-      {statusMsg && (
-        <p className={isError ? 'status error' : 'status'}>{statusMsg}</p>
+      {expired && (
+        <p className="status error">Your session has expired, please log in again.</p>
       )}
+      <GoogleLogin
+        onSuccess={handleSuccess}
+        onError={() => setError('Google sign-in failed.')}
+      />
+      {error && <p className="status error">{error}</p>}
     </main>
   );
 }
