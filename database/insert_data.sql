@@ -38,7 +38,7 @@ INSERT INTO alumni (student_id, email, contact_number, secondary_email, secondar
 VALUES (
     (SELECT id FROM students WHERE roll_number = 'MT2019001'),
     'dhananjaywa2002@gmail.com',
-    '+91-9876543210',
+    '9876543210',
     NULL,
     NULL
 );
@@ -48,7 +48,7 @@ INSERT INTO alumni (student_id, email, contact_number, secondary_email, secondar
 VALUES (
     (SELECT id FROM students WHERE roll_number = 'MT2019002'),
     'ananya.rao@example.com',
-    '+91-9845612345',
+    '9845612345',
     'ananya.r@gmail.com',
     NULL
 );
@@ -58,9 +58,9 @@ INSERT INTO alumni (student_id, email, contact_number, secondary_email, secondar
 VALUES (
     (SELECT id FROM students WHERE roll_number = 'IMT2018005'),
     'vikram.nair@example.com',
-    '+91-9900112233',
+    '9900112233',
     'v.nair@outlook.com',
-    '+91-8800112233'
+    '8800112233'
 );
 
 -- Alumni #4
@@ -68,7 +68,7 @@ INSERT INTO alumni (student_id, email, contact_number, secondary_email, secondar
 VALUES (
     (SELECT id FROM students WHERE roll_number = 'MT2020003'),
     'priya.k@example.com',
-    '+91-9712345678',
+    '9712345678',
     NULL,
     NULL
 );
@@ -78,7 +78,7 @@ INSERT INTO alumni (student_id, email, contact_number, secondary_email, secondar
 VALUES (
     (SELECT id FROM students WHERE roll_number = 'IMT2019007'),
     'arjun.mehta@example.com',
-    '+91-9638527410',
+    '9638527410',
     'arjun.m@gmail.com',
     NULL
 );
