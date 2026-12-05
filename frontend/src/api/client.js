@@ -12,7 +12,12 @@ export async function apiFetch(path, options = {}) {
     ...options.headers,
   };
 
-  const response = await fetch(`${BASE_URL}${path}`, { ...options, headers });
+  let response;
+  try {
+    response = await fetch(`${BASE_URL}${path}`, { ...options, headers });
+  } catch {
+    throw new Error('Cannot reach the server. Please try again.');
+  }
 
   if (response.status === 401) {
     sessionStorage.removeItem('token');

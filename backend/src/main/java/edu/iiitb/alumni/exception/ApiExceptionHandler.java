@@ -6,12 +6,16 @@ import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.http.converter.HttpMessageNotWritableException;
 import org.springframework.validation.FieldError;
 import org.springframework.validation.ObjectError;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingRequestHeaderException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -111,6 +115,26 @@ public class ApiExceptionHandler {
                 .body(error(HttpStatus.BAD_REQUEST, "Malformed request", req));
     }
 
+    @ExceptionHandler(MissingRequestHeaderException.class)
+    public ResponseEntity<ApiError> handleMissingHeader(MissingRequestHeaderException ex,
+                                                         HttpServletRequest req) {
+        return ResponseEntity.badRequest()
+                .body(error(HttpStatus.BAD_REQUEST, ex.getMessage(), req));
+    }
+
+    // -------------------------------------------------------------------------
+    // 415 — unsupported media type
+    // -------------------------------------------------------------------------
+
+    @ExceptionHandler(HttpMediaTypeNotSupportedException.class)
+    public ResponseEntity<ApiError> handleUnsupportedMediaType(HttpMediaTypeNotSupportedException ex,
+                                                                HttpServletRequest req) {
+        String msg = "Unsupported media type. Expected: application/json";
+        return ResponseEntity.status(HttpStatus.UNSUPPORTED_MEDIA_TYPE)
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(error(HttpStatus.UNSUPPORTED_MEDIA_TYPE, msg, req));
+    }
+
     @ExceptionHandler(MissingServletRequestParameterException.class)
     public ResponseEntity<ApiError> handleMissingParam(MissingServletRequestParameterException ex,
                                                         HttpServletRequest req) {
@@ -175,8 +199,16 @@ public class ApiExceptionHandler {
     }
 
     // -------------------------------------------------------------------------
-    // 500 — catch-all
+    // 500 — serialisation failure + catch-all
     // -------------------------------------------------------------------------
+
+    @ExceptionHandler(HttpMessageNotWritableException.class)
+    public ResponseEntity<ApiError> handleNotWritable(HttpMessageNotWritableException ex,
+                                                       HttpServletRequest req) {
+        log.error("Response serialisation failure at {}: {}", req.getRequestURI(), ex.getMessage(), ex);
+        return ResponseEntity.internalServerError()
+                .body(error(HttpStatus.INTERNAL_SERVER_ERROR, "Something went wrong", req));
+    }
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiError> handleAll(Exception ex, HttpServletRequest req) {

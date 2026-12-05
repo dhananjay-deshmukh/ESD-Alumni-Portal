@@ -5,6 +5,7 @@ import edu.iiitb.alumni.security.CurrentUser;
 import edu.iiitb.alumni.service.AlumniEducationService;
 import edu.iiitb.alumni.service.AlumniOrganisationService;
 import edu.iiitb.alumni.service.AlumniProfileService;
+import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Positive;
 import lombok.RequiredArgsConstructor;
@@ -31,11 +32,13 @@ public class AlumniController {
 
     // ── Profile ───────────────────────────────────────────────────────────────
 
+    @Operation(summary = "Get the authenticated alumni's full profile")
     @GetMapping
     public ResponseEntity<AlumniProfileResponse> getProfile() {
         return ResponseEntity.ok(profileService.getProfile(currentUser.email()));
     }
 
+    @Operation(summary = "Update contact details (phone, email, LinkedIn, city)")
     @PutMapping("/contact")
     public ResponseEntity<AlumniProfileResponse> updateContact(
             @Valid @RequestBody UpdateContactRequest req) {
@@ -44,11 +47,13 @@ public class AlumniController {
 
     // ── Education ─────────────────────────────────────────────────────────────
 
+    @Operation(summary = "List all education records for the authenticated alumni")
     @GetMapping("/educations")
     public ResponseEntity<List<EducationResponse>> listEducations() {
         return ResponseEntity.ok(educationService.list(currentUser.email()));
     }
 
+    @Operation(summary = "Add a new education record")
     @PostMapping("/educations")
     public ResponseEntity<EducationResponse> addEducation(
             @Valid @RequestBody EducationRequest req) {
@@ -58,6 +63,7 @@ public class AlumniController {
         return ResponseEntity.created(location).body(body);
     }
 
+    @Operation(summary = "Update an existing education record by ID")
     @PutMapping("/educations/{id}")
     public ResponseEntity<EducationResponse> updateEducation(
             @PathVariable @Positive Long id,
@@ -65,6 +71,7 @@ public class AlumniController {
         return ResponseEntity.ok(educationService.update(currentUser.email(), id, req));
     }
 
+    @Operation(summary = "Delete an education record by ID")
     @DeleteMapping("/educations/{id}")
     public ResponseEntity<Void> deleteEducation(@PathVariable @Positive Long id) {
         educationService.delete(currentUser.email(), id);
@@ -73,11 +80,13 @@ public class AlumniController {
 
     // ── Organisation stints ───────────────────────────────────────────────────
 
+    @Operation(summary = "List all work-history stints for the authenticated alumni")
     @GetMapping("/organisations")
     public ResponseEntity<List<AlumniOrganisationResponse>> listOrganisations() {
         return ResponseEntity.ok(orgService.list(currentUser.email()));
     }
 
+    @Operation(summary = "Add a new work-history stint")
     @PostMapping("/organisations")
     public ResponseEntity<AlumniOrganisationResponse> addOrganisation(
             @Valid @RequestBody AlumniOrganisationRequest req) {
@@ -87,6 +96,7 @@ public class AlumniController {
         return ResponseEntity.created(location).body(body);
     }
 
+    @Operation(summary = "Update an existing work-history stint by ID")
     @PutMapping("/organisations/{id}")
     public ResponseEntity<AlumniOrganisationResponse> updateOrganisation(
             @PathVariable @Positive Long id,
@@ -94,6 +104,7 @@ public class AlumniController {
         return ResponseEntity.ok(orgService.update(currentUser.email(), id, req));
     }
 
+    @Operation(summary = "Delete a work-history stint by ID")
     @DeleteMapping("/organisations/{id}")
     public ResponseEntity<Void> deleteOrganisation(@PathVariable @Positive Long id) {
         orgService.delete(currentUser.email(), id);

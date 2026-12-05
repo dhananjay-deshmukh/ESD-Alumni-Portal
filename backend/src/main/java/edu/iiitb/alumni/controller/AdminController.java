@@ -7,6 +7,7 @@ import edu.iiitb.alumni.dto.OrganisationResponse;
 import edu.iiitb.alumni.service.AdminAlumniService;
 import edu.iiitb.alumni.service.AlumniProfileService;
 import edu.iiitb.alumni.service.OrganisationService;
+import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Positive;
 import lombok.RequiredArgsConstructor;
@@ -32,6 +33,7 @@ public class AdminController {
 
     // ── Alumni search ─────────────────────────────────────────────────────────
 
+    @Operation(summary = "Search alumni by name/email/roll and optional graduation year")
     @GetMapping("/alumni")
     public ResponseEntity<List<AlumniSummaryResponse>> searchAlumni(
             @RequestParam(required = false) String q,
@@ -39,6 +41,7 @@ public class AdminController {
         return ResponseEntity.ok(adminAlumniService.search(q, year));
     }
 
+    @Operation(summary = "Get the full profile of an alumni by their database ID")
     @GetMapping("/alumni/{id}")
     public ResponseEntity<AlumniProfileResponse> getAlumniProfile(
             @PathVariable @Positive Long id) {
@@ -47,6 +50,7 @@ public class AdminController {
 
     // ── Organisation management ───────────────────────────────────────────────
 
+    @Operation(summary = "Create a new organisation in the master list")
     @PostMapping("/organisations")
     public ResponseEntity<OrganisationResponse> createOrganisation(
             @Valid @RequestBody OrganisationRequest req) {
@@ -56,6 +60,7 @@ public class AdminController {
         return ResponseEntity.created(location).body(body);
     }
 
+    @Operation(summary = "Update an organisation's name or address")
     @PutMapping("/organisations/{id}")
     public ResponseEntity<OrganisationResponse> updateOrganisation(
             @PathVariable @Positive Long id,
@@ -63,6 +68,7 @@ public class AdminController {
         return ResponseEntity.ok(organisationService.update(id, req));
     }
 
+    @Operation(summary = "Delete an organisation (fails if alumni have it in their work history)")
     @DeleteMapping("/organisations/{id}")
     public ResponseEntity<Void> deleteOrganisation(@PathVariable @Positive Long id) {
         organisationService.delete(id);

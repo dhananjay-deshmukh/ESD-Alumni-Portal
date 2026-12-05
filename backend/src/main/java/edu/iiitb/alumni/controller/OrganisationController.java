@@ -2,6 +2,7 @@ package edu.iiitb.alumni.controller;
 
 import edu.iiitb.alumni.dto.OrganisationResponse;
 import edu.iiitb.alumni.service.OrganisationService;
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -20,6 +21,7 @@ public class OrganisationController {
 
     private final OrganisationService organisationService;
 
+    @Operation(summary = "List all organisations (used to populate dropdowns)")
     @GetMapping
     public ResponseEntity<List<OrganisationResponse>> listOrganisations() {
         return ResponseEntity.ok(organisationService.listAll());
