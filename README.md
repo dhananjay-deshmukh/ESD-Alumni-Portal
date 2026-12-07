@@ -1,6 +1,4 @@
-# Academic ERP – Alumni Details Update
-
-Mini-project for the Enterprise Software Development course (IIIT Bangalore).
+# Academic ERP – Alumni Details Update.
 
 Alumni log in with Google, then view and update their contact details, education records, and work history. An ADMIN role manages the organisation master list and searches all alumni.
 
@@ -56,8 +54,6 @@ Or without a `.env` file, pass values inline:
 DB_PASSWORD=yourpassword GOOGLE_CLIENT_ID=xxx ./mvnw spring-boot:run
 ```
 
-The server starts on **http://localhost:8080**.
-
 - Swagger UI: http://localhost:8080/swagger-ui.html
 - Health: http://localhost:8080/api/health
 
@@ -68,15 +64,11 @@ cd backend
 DB_PASSWORD=yourpassword ./mvnw test
 ```
 
-Tests run against the seeded MySQL database and roll back after each test (`@Transactional`).
-
 ---
 
 ## 3. Frontend
 
 ### Environment file
-
-Create `frontend/.env` (never committed):
 
 ```
 VITE_API_BASE_URL=http://localhost:8080
