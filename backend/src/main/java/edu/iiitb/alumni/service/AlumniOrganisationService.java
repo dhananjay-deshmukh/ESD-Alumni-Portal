@@ -43,6 +43,12 @@ public class AlumniOrganisationService {
                     "You have already added " + org.getName() + " with this joining date");
         }
 
+        if (req.getLeavingDate() == null &&
+                stintRepository.existsByAlumni_IdAndLeavingDateIsNull(a.getId())) {
+            throw new DuplicateResourceException(
+                    "You already have a current work stint. End it before adding another.");
+        }
+
         AlumniOrganisation stint = new AlumniOrganisation();
         stint.setAlumni(a);
         stint.setOrganisation(org);
@@ -65,6 +71,12 @@ public class AlumniOrganisationService {
                 a.getId(), org.getId(), req.getJoiningDate(), id)) {
             throw new DuplicateResourceException(
                     "You have already added " + org.getName() + " with this joining date");
+        }
+
+        if (req.getLeavingDate() == null &&
+                stintRepository.existsByAlumni_IdAndLeavingDateIsNullAndIdNot(a.getId(), id)) {
+            throw new DuplicateResourceException(
+                    "You already have a current work stint. End it before marking another as current.");
         }
 
         // Dirty checking: Hibernate will flush the UPDATE at commit time

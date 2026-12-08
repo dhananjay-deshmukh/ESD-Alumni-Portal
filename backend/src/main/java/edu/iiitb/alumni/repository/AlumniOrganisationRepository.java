@@ -51,4 +51,10 @@ public interface AlumniOrganisationRepository extends JpaRepository<AlumniOrgani
      */
     boolean existsByAlumni_IdAndOrganisation_IdAndJoiningDateAndIdNot(
             Long alumniId, Long organisationId, LocalDate joiningDate, Long id);
+
+    /** Returns true if the alumnus already has an active (current) stint. */
+    boolean existsByAlumni_IdAndLeavingDateIsNull(Long alumniId);
+
+    /** Same check on update: excludes the row being edited. */
+    boolean existsByAlumni_IdAndLeavingDateIsNullAndIdNot(Long alumniId, Long id);
 }
