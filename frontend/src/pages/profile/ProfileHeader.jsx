@@ -12,7 +12,7 @@ export default function ProfileHeader({ profile }) {
         <dt>Login Email</dt>
         <dd>
           {profile.email}
-          <small className="muted"> — Google login, cannot be changed</small>
+          <small className="muted"></small>
         </dd>
       </dl>
     </section>
