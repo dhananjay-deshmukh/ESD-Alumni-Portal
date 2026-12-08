@@ -37,16 +37,10 @@ public class AlumniOrganisationService {
         Alumni a = lookup.require(email);
         Organisation org = requireOrganisation(req.getOrganisationId());
 
-        if (stintRepository.existsByAlumni_IdAndOrganisation_IdAndJoiningDate(
-                a.getId(), org.getId(), req.getJoiningDate())) {
+        if (stintRepository.existsOverlappingStint(
+                a.getId(), req.getJoiningDate(), req.getLeavingDate())) {
             throw new DuplicateResourceException(
-                    "You have already added " + org.getName() + " with this joining date");
-        }
-
-        if (req.getLeavingDate() == null &&
-                stintRepository.existsByAlumni_IdAndLeavingDateIsNull(a.getId())) {
-            throw new DuplicateResourceException(
-                    "You already have a current work stint. End it before adding another.");
+                    "This period overlaps with an existing work stint");
         }
 
         AlumniOrganisation stint = new AlumniOrganisation();
@@ -66,17 +60,10 @@ public class AlumniOrganisationService {
 
         Organisation org = requireOrganisation(req.getOrganisationId());
 
-        // Duplicate check on update excludes the current row (IdNot)
-        if (stintRepository.existsByAlumni_IdAndOrganisation_IdAndJoiningDateAndIdNot(
-                a.getId(), org.getId(), req.getJoiningDate(), id)) {
+        if (stintRepository.existsOverlappingStintExcluding(
+                a.getId(), req.getJoiningDate(), req.getLeavingDate(), id)) {
             throw new DuplicateResourceException(
-                    "You have already added " + org.getName() + " with this joining date");
-        }
-
-        if (req.getLeavingDate() == null &&
-                stintRepository.existsByAlumni_IdAndLeavingDateIsNullAndIdNot(a.getId(), id)) {
-            throw new DuplicateResourceException(
-                    "You already have a current work stint. End it before marking another as current.");
+                    "This period overlaps with an existing work stint");
         }
 
         // Dirty checking: Hibernate will flush the UPDATE at commit time

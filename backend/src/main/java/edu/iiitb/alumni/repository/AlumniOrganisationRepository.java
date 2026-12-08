@@ -40,21 +40,35 @@ public interface AlumniOrganisationRepository extends JpaRepository<AlumniOrgani
     boolean existsByOrganisation_Id(Long organisationId);
 
     /**
-     * Duplicate stint check on create: same person, same company, same joining date.
-     * Mirrors the {@code uk_alumni_org_stint} unique constraint in the database.
+     * Overlap check on create: returns true if the new stint [joiningDate, leavingDate]
+     * overlaps any existing stint across all organisations for this alumnus.
+     * Two intervals overlap when: existingStart <= newEnd AND newStart <= existingEnd
+     * (null leavingDate = unbounded / still current).
      */
-    boolean existsByAlumni_IdAndOrganisation_IdAndJoiningDate(
-            Long alumniId, Long organisationId, LocalDate joiningDate);
+    @Query("""
+            SELECT COUNT(ao) > 0 FROM AlumniOrganisation ao
+            WHERE ao.alumni.id = :alumniId
+            AND (:leavingDate IS NULL OR ao.joiningDate <= :leavingDate)
+            AND (ao.leavingDate IS NULL OR :joiningDate <= ao.leavingDate)
+            """)
+    boolean existsOverlappingStint(
+            @Param("alumniId") Long alumniId,
+            @Param("joiningDate") LocalDate joiningDate,
+            @Param("leavingDate") LocalDate leavingDate);
 
     /**
-     * Duplicate stint check on update: same as above but excludes the row being edited.
+     * Overlap check on update: same as above but excludes the row being edited.
      */
-    boolean existsByAlumni_IdAndOrganisation_IdAndJoiningDateAndIdNot(
-            Long alumniId, Long organisationId, LocalDate joiningDate, Long id);
-
-    /** Returns true if the alumnus already has an active (current) stint. */
-    boolean existsByAlumni_IdAndLeavingDateIsNull(Long alumniId);
-
-    /** Same check on update: excludes the row being edited. */
-    boolean existsByAlumni_IdAndLeavingDateIsNullAndIdNot(Long alumniId, Long id);
+    @Query("""
+            SELECT COUNT(ao) > 0 FROM AlumniOrganisation ao
+            WHERE ao.alumni.id = :alumniId
+            AND ao.id <> :excludeId
+            AND (:leavingDate IS NULL OR ao.joiningDate <= :leavingDate)
+            AND (ao.leavingDate IS NULL OR :joiningDate <= ao.leavingDate)
+            """)
+    boolean existsOverlappingStintExcluding(
+            @Param("alumniId") Long alumniId,
+            @Param("joiningDate") LocalDate joiningDate,
+            @Param("leavingDate") LocalDate leavingDate,
+            @Param("excludeId") Long excludeId);
 }
